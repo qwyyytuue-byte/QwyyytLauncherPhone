@@ -136,7 +136,7 @@ class HomeActivity : Activity() {
             setOnDragListener { _, event ->
                 if (event.action == DragEvent.ACTION_DROP) {
                     val pkg = event.clipData?.getItemAt(0)?.text?.toString()
-                    if (!pkg.isNullOrBlank()) { homeItems.add(pkg); dockItems.remove(pkg); saveLayout(); renderHome() }
+                    if (!pkg.isNullOrBlank()) { homeItems.remove(pkg); homeItems.add(pkg); dockItems.remove(pkg); saveLayout(); renderHome() }
                 }
                 true
             }
@@ -186,7 +186,7 @@ class HomeActivity : Activity() {
                 if (!isFolder) {
                     val clip = ClipData.newPlainText("package", key)
                     if (Build.VERSION.SDK_INT >= 24) startDragAndDrop(clip, View.DragShadowBuilder(this), null, 0)
-                    else @Suppress("DEPRECATION") startDrag(clip, View.DragShadowBuilder(this), null, 0)
+                    else startDrag(clip, View.DragShadowBuilder(this), null, 0)
                     true
                 } else { showFolder(folderName); true }
             }
