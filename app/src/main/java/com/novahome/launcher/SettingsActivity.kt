@@ -3,13 +3,13 @@ package com.novahome.launcher
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
+import android.graphics.drawable.GradientDrawable
 import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.view.animation.OvershootInterpolator
 import android.widget.LinearLayout
 import android.widget.TextView
-import android.widget.Toast
 import androidx.activity.ComponentActivity
 
 class SettingsActivity : ComponentActivity() {
@@ -18,19 +18,19 @@ class SettingsActivity : ComponentActivity() {
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        window.statusBarColor = Color.rgb(18, 19, 34)
-        window.navigationBarColor = Color.rgb(18, 19, 34)
+        window.statusBarColor = Color.rgb(16, 17, 27)
+        window.navigationBarColor = Color.rgb(16, 17, 27)
 
         val root = LinearLayout(this).apply {
             orientation = LinearLayout.VERTICAL
             setPadding(d(22), d(34), d(22), d(24))
-            setBackgroundColor(Color.rgb(18, 19, 34))
+            setBackgroundColor(Color.rgb(16, 17, 27))
             alpha = 0f
             translationY = d(14).toFloat()
         }
         val title = TextView(this).apply {
-            text = "NovaHome"
-            textSize = 29f
+            text = "QwyyytLauncher"
+            textSize = 27f
             typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
             setTextColor(Color.WHITE)
             gravity = Gravity.CENTER
@@ -38,9 +38,9 @@ class SettingsActivity : ComponentActivity() {
         root.addView(title, LinearLayout.LayoutParams(-1, d(70)))
 
         val description = TextView(this).apply {
-            text = "Настройки запуска"
-            textSize = 15f
-            setTextColor(0xFFBDB9D2.toInt())
+            text = "Быстрый доступ к приложениям"
+            textSize = 14f
+            setTextColor(0xFFAAA7C2.toInt())
             gravity = Gravity.CENTER
         }
         root.addView(description, LinearLayout.LayoutParams(-1, d(42)))
@@ -48,11 +48,11 @@ class SettingsActivity : ComponentActivity() {
         fun addAction(label: String, action: () -> Unit) {
             val item = TextView(this).apply {
                 text = label
-                textSize = 16f
+                textSize = 15f
                 setTextColor(Color.WHITE)
                 gravity = Gravity.CENTER
-                background = android.graphics.drawable.GradientDrawable().apply {
-                    setColor(0xFF292943.toInt())
+                background = GradientDrawable().apply {
+                    setColor(0xFF29283F.toInt())
                     cornerRadius = d(20).toFloat()
                 }
                 setOnClickListener { action() }
@@ -67,17 +67,14 @@ class SettingsActivity : ComponentActivity() {
             }, 140L + root.childCount * 55L)
         }
 
-        addAction("Сделать NovaHome главным экраном") {
-            try {
-                startActivity(Intent(Settings.ACTION_HOME_SETTINGS))
-            } catch (_: Exception) {
-                startActivity(Intent(Settings.ACTION_SETTINGS))
-            }
+        addAction("Выбрать QwyyytLauncher главным экраном") {
+            try { startActivity(Intent(Settings.ACTION_HOME_SETTINGS)) }
+            catch (_: Exception) { startActivity(Intent(Settings.ACTION_SETTINGS)) }
         }
         addAction("Назад") { finish() }
 
         val note = TextView(this).apply {
-            text = "Настройки внешнего вида рабочего стола отключены."
+            text = "Изменение внешнего вида рабочего стола отключено."
             textSize = 12f
             setTextColor(0xFF89869F.toInt())
             gravity = Gravity.CENTER
