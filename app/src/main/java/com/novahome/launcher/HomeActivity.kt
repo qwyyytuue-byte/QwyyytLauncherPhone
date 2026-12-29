@@ -89,7 +89,7 @@ class HomeActivity : Activity() {
             textSize = 15f
             setTextColor(Color.WHITE)
             setHintTextColor(0xFF89879F.toInt())
-            singleLine = true
+            setSingleLine(true)
             background = null
             setPadding(d(10), 0, 0, 0)
             imeOptions = android.view.inputmethod.EditorInfo.IME_ACTION_SEARCH
