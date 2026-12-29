@@ -1,6 +1,5 @@
 package com.novahome.launcher
 
-import android.app.Activity
 import android.app.WallpaperManager
 import android.content.Intent
 import android.graphics.Color
@@ -9,9 +8,10 @@ import android.os.Bundle
 import android.provider.Settings
 import android.view.Gravity
 import android.widget.*
+import androidx.activity.ComponentActivity
 import androidx.activity.result.contract.ActivityResultContracts
 
-class SettingsActivity : Activity() {
+class SettingsActivity : ComponentActivity() {
     private val pickWallpaper = registerForActivityResult(ActivityResultContracts.GetContent()) { uri: Uri? ->
         uri?.let {
             try {
