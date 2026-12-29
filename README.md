@@ -1,4 +1,4 @@
-# NovaHome — лаунчер для Android
+# QwyyytLauncher — лаунчер для Android
 
 ## 📲 Скачать APK
 
