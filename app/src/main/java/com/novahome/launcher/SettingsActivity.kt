@@ -2,7 +2,6 @@ package com.novahome.launcher
 
 import android.app.Activity
 import android.app.AlertDialog
-import android.app.WallpaperManager
 import android.content.Intent
 import android.graphics.Color
 import android.graphics.Typeface
@@ -94,7 +93,7 @@ class SettingsActivity : Activity() {
 
         heading("ОБОИ")
         button("Открыть системный выбор обоев") {
-            try { startActivity(Intent(WallpaperManager.ACTION_SET_WALLPAPER)) }
+            try { startActivity(Intent(Intent.ACTION_SET_WALLPAPER)) }
             catch (_: Exception) { startActivity(Intent(Settings.ACTION_DISPLAY_SETTINGS)) }
         }
 
