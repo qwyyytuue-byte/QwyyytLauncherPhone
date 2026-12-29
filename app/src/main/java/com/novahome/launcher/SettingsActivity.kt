@@ -1,6 +1,7 @@
 package com.novahome.launcher
 
 import android.app.Activity
+import android.app.AlertDialog
 import android.app.WallpaperManager
 import android.content.Intent
 import android.graphics.Color
