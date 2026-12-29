@@ -1,6 +1,6 @@
 <manifest xmlns:android="http://schemas.android.com/apk/res/android">
     <uses-permission android:name="android.permission.QUERY_ALL_PACKAGES" />
-    <application android:theme="@style/Theme.NovaHome" android:label="NovaHome" android:allowBackup="true">
+    <application android:theme="@style/Theme.NovaHome" android:label="QwyyytLauncher" android:allowBackup="true">
         <activity android:name=".SettingsActivity" android:exported="true"/>
         <activity android:name=".HomeActivity" android:exported="true">
             <intent-filter>
